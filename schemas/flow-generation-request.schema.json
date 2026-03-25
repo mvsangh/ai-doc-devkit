@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-doc-devkit.local/schemas/flow-generation-request.schema.json",
+  "title": "Flow Generation Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "flow_name",
+    "related_feature",
+    "user_goal",
+    "trigger",
+    "success_state",
+    "steps"
+  ],
+  "properties": {
+    "flow_id": {
+      "type": "string"
+    },
+    "flow_name": {
+      "type": "string",
+      "minLength": 3
+    },
+    "related_feature": {
+      "type": "string",
+      "minLength": 3
+    },
+    "user_goal": {
+      "type": "string",
+      "minLength": 5
+    },
+    "trigger": {
+      "type": "string",
+      "minLength": 3
+    },
+    "success_state": {
+      "type": "string",
+      "minLength": 5
+    },
+    "failure_state": {
+      "type": "string"
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "step",
+          "screen_or_state",
+          "user_action",
+          "system_response"
+        ],
+        "properties": {
+          "step": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "screen_or_state": {
+            "type": "string",
+            "minLength": 2
+          },
+          "user_action": {
+            "type": "string",
+            "minLength": 2
+          },
+          "system_response": {
+            "type": "string",
+            "minLength": 2
+          },
+          "decision_or_validation": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

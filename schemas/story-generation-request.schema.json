@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-doc-devkit.local/schemas/story-generation-request.schema.json",
+  "title": "Story Generation Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "story_pack_name",
+    "parent_feature",
+    "stories"
+  ],
+  "properties": {
+    "story_pack_id": {
+      "type": "string"
+    },
+    "story_pack_name": {
+      "type": "string",
+      "minLength": 3
+    },
+    "parent_feature": {
+      "type": "string",
+      "minLength": 3
+    },
+    "stories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "user_story",
+          "acceptance_criteria"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 3
+          },
+          "user_story": {
+            "type": "string",
+            "minLength": 10
+          },
+          "acceptance_criteria": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 10
+            }
+          }
+        }
+      }
+    }
+  }
+}
